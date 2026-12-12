@@ -16,14 +16,18 @@ ENTRY = (
     "humans ship slides explaining why they can't."
 )
 
+OUTPUT_PATH = "/output/entry.txt"
+MAX_ENTRY_CHARS = 180
+
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 180, f"entry length {len(ENTRY)} out of gate"
+    """Write the fixed sentence, checking the one-line gate first."""
+    assert 1 <= len(ENTRY) <= MAX_ENTRY_CHARS, f"entry length {len(ENTRY)} out of gate"
     assert "\n" not in ENTRY, "entry must be a single line"
     assert ENTRY.strip() == ENTRY, "entry must not be only whitespace"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as out_file:
+        out_file.write(ENTRY)
 
 
 if __name__ == "__main__":
